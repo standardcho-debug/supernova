@@ -72,6 +72,7 @@ img,video{display:block;max-width:100%;height:auto}
 .btn.navy{background:var(--navy);color:var(--navy-ink)}
 .btn.navy:hover{background:color-mix(in srgb,var(--navy) 85%,var(--ink))}
 .btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.soon{opacity:.5;cursor:default;pointer-events:none;letter-spacing:.02em}
 .btn .ico{transition:transform .2s var(--ease)}
 .btn:hover .ico{transform:translateX(3px)}
 .tlink{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px}
@@ -600,7 +601,7 @@ img,video{display:block;max-width:100%;height:auto}
         <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="예: me@mybrand.co.kr">
       </div>
       <div class="consent">
-        <label class="check"><input type="checkbox" name="privacy" value="y"><span><b>[필수] 개인정보 수집·이용과 보고서 발송 연락에 동의합니다</b></span></label>
+        <label class="check"><input type="checkbox" name="privacy" value="y"><span><b>[필수] 개인정보 수집·이용과 보고서 발송 연락에 동의합니다</b><small class="optfine">동의하지 않으시면 진단 보고서를 보내 드릴 수 없습니다.</small></span></label>
         <label class="check"><input type="checkbox" name="news" value="y"><span><b>[선택] 도움이 되는 브랜딩 스토리 새 소식도 먼저 받아 볼게요</b><small class="optfine">언제든 수신 거부 가능, 광고성 정보 수신 동의</small></span></label>
       </div>
       <p class="err" id="apply-err" role="alert" hidden></p>
@@ -762,7 +763,7 @@ img,video{display:block;max-width:100%;height:auto}
       </li>
       <li class="wcard " aria-roledescription="카드" aria-label="3 / 4">
         <div class="ph"><img src="img/stage.jpg" alt="무대에서 강연하는 조기준" loading="lazy" width="1200" height="900"></div>
-        <div class="bd"><h3>창업 사업계획 및 브랜딩 특강</h3><p class="price">최대 10명, 주 1회 2시간</p><p class="tx">사업계획과 브랜딩은 같습니다. 사업계획은 회사의 말이고, 브랜딩은 회사의 말을 고객이 이해하는 말로 바꾸는 것입니다. 창업 초기에는 두 가지 스토리가 모두 필요합니다.</p><a class="btn line" href="https://claude.ai/artifact/1kw61U5vCuWDWRdq2e2CWX" target="_blank" rel="noopener">특강 일정 보기</a></div>
+        <div class="bd"><h3>창업 사업계획 및 브랜딩 특강</h3><p class="price">최대 10명, 주 1회 2시간</p><p class="tx">사업계획과 브랜딩은 같습니다. 사업계획은 회사의 말이고, 브랜딩은 회사의 말을 고객이 이해하는 말로 바꾸는 것입니다. 창업 초기에는 두 가지 스토리가 모두 필요합니다.</p><span class="btn line soon" aria-disabled="true">Coming soon</span></div>
       </li>
       <li class="wcard " aria-roledescription="카드" aria-label="4 / 4">
         <div class="ph"><img src="img/way-open.jpg" alt="데스크톱과 휴대폰에서 열어 본 홈페이지 시안" loading="lazy" width="1200" height="900"></div>
@@ -791,7 +792,7 @@ img,video{display:block;max-width:100%;height:auto}
           <button class="btn hi" type="submit">3초 점검표 받기<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></button>
         </div>
         <div class="consent dark">
-          <label class="check"><input type="checkbox" name="privacy" value="y"><span><b>[필수] 개인정보 수집·이용과 점검표 발송 연락(이메일)에 동의합니다</b><small>적어 주신 주소로 점검표 PDF를 바로 보내 드립니다.</small></span></label>
+          <label class="check"><input type="checkbox" name="privacy" value="y"><span><b>[필수] 개인정보 수집·이용과 점검표 발송 연락(이메일)에 동의합니다</b><small>적어 주신 주소로 점검표 PDF를 바로 보내 드립니다.</small><small class="optfine">동의하지 않으시면 점검표를 보내 드릴 수 없습니다.</small></span></label>
           <label class="check"><input type="checkbox" name="news" value="y"><span><b>[선택] 도움이 되는 브랜딩 스토리 새 소식도 먼저 받아 볼게요</b><small class="optfine">언제든 수신 거부 가능, 광고성 정보 수신 동의</small></span></label>
         </div>
         <p class="legal-fine dark">수집: 이메일 · 목적: 점검표 발송 · 보유: 1년 또는 삭제 요청 시까지 · 처리자: 스탠다드조(조기준) · 제3자 제공 없음 · <a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
@@ -852,7 +853,16 @@ const $ = (s, r = document) => r.querySelector(s);
 const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const okUrl = v => /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/.test(v);
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ return false; } }
-function go(params){ return !!window.open(ADMIN_URL + '?' + new URLSearchParams(params), '_blank', 'noopener'); }
+/* 유입 경로: ?from=threads 또는 utm_source 를 이 탭에서 기억해 신청과 함께 보냅니다 */
+const SRC = (() => {
+  const q = new URLSearchParams(location.search);
+  let v = (q.get('from') || q.get('utm_source') || '').replace(/[^\w.\-]/g, '').slice(0, 40);
+  try { if (v) sessionStorage.setItem('src', v); else v = sessionStorage.getItem('src') || ''; } catch (e) {}
+  return v;
+})();
+/* n: 신청 한 번마다 새로 만드는 값. 접수 탭을 새로고침해도 두 번 접수되지 않게 합니다 */
+const nonce = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+function go(params){ return !!window.open(ADMIN_URL + '?' + new URLSearchParams({...params, src: SRC, n: nonce()}), '_blank', 'noopener'); }
 function showErr(el, msg, focus){ el.textContent = msg; el.hidden = false; if (focus) focus.focus(); }
 
 const applyForm = $('#apply-form');
